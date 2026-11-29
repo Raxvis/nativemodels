@@ -14,7 +14,6 @@ Native Models provides a way to map objects in a clean and typed way. The main g
 
 - [![Version](https://img.shields.io/npm/v/nativemodels?style=for-the-badge)](https://npmjs.org/package/nativemodels)
 - [![Build Status](https://img.shields.io/github/actions/workflow/status/Prefinem/nativemodels/.github/workflows/ci.yml?branch=master&style=for-the-badge)](https://github.com/Prefinem/nativemodels/actions)
-- [![Maintainability](https://img.shields.io/codeclimate/coverage-letter/Prefinem/nativemodels?style=for-the-badge)](https://codeclimate.com/github/Prefinem/nativemodels/maintainability)
 - [![Test Coverage](https://img.shields.io/codecov/c/github/Prefinem/nativemodels?style=for-the-badge)](https://codecov.io/gh/Prefinem/nativemodels)
 - ![Monthly Downloads](https://img.shields.io/npm/dm/nativemodels?style=for-the-badge)
 - ![Issues](https://img.shields.io/github/issues/Prefinem/nativemodels?style=for-the-badge)
