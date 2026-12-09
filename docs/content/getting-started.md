@@ -5,6 +5,12 @@ permalink: /getting-started/
 
 # Getting Started
 
+Requires Node.js 26.13.0 (Node 26 LTS) or newer; only LTS versions are supported.
+
+```sh
+npm install nativemodels
+```
+
 ---
 
 ## Create your schema first

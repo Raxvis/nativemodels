@@ -17,6 +17,12 @@ https://prefinem.com/simple-icon-generator/#eyJiYWNrZ3JvdW5kQ29sb3IiOiJyZ2IoMjAz
 
 Native Models provides a way to map objects in a clean and typed way. The main goal is to ensure runtime type checking and consistent models for APIs.
 
+## Requirements
+
+Requires Node.js 26.13.0 (Node 26 LTS) or newer; only LTS versions are supported.
+
+When a new Node.js line becomes LTS, the next major version of nativemodels may require it. Versions before 3.0.0 supported Node.js 14 and newer.
+
 ## Similar Libraries
 
 - [Yup](https://www.npmjs.com/package/yup)
