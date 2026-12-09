@@ -35,11 +35,12 @@
     "eslint-check": "eslint-config-prettier eslint.config.js",
     "lint": "eslint src tests --fix",
     "prettify": "prettier --config ./.prettierrc.json --write \"**/*.js\"",
-    "site": "cd site && bundle exec jekyll server",
-    "site:deploy": "gh-pages --dist site",
+    "site": "cd docs && npm run dev",
+    "site:deploy": "npm run site:build && gh-pages --dist docs/out --dotfiles --nojekyll --cname nativemodels.js.org --message 'Deploy docs site'",
     "test": "jest",
     "husky-prepare": "husky install",
-    "lint:check": "eslint src tests"
+    "lint:check": "eslint src tests",
+    "site:build": "cd docs && npm ci && npm run build"
   },
   "version": "2.11.0",
   "overrides": {
