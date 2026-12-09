@@ -18,15 +18,19 @@ jobs:
   publish-npm:
     needs: build
     runs-on: ubuntu-latest
+    # npm trusted publishing (OIDC): no npm token is stored in the repo.
+    # Needs a trusted publisher for this repo and workflow file on npmjs.com.
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
+          # Node 26 ships npm 11.21; trusted publishing needs npm 11.5.1 or newer.
           node-version-file: .nvmrc
           registry-url: https://registry.npmjs.org/
       - run: |
           mv ./package.json ./src/package.json
           mv ./README.md ./src/README.md
           npm publish ./src
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.npm_token}}
