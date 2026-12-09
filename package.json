@@ -7,17 +7,17 @@
   "description": "Native Models for Javascript",
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "@vitest/eslint-plugin": "1.6.28",
     "eslint": "10.16.0",
     "eslint-config-prettier": "10.2.0",
-    "eslint-plugin-jest": "29.17.4",
     "gh-pages": "6.3.0",
     "globals": "17.15.0",
     "husky": "^8.0.0",
-    "jest": "30.5.2",
     "js-yaml": "4.3.2",
     "lodash.isequal": "4.5.0",
     "prettier": "2.8.7",
-    "typescript": "5.0.4"
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=14"
@@ -37,14 +37,10 @@
     "prettify": "prettier --config ./.prettierrc.json --write \"**/*.js\"",
     "site": "cd docs && npm run dev",
     "site:deploy": "npm run site:build && gh-pages --dist docs/out --dotfiles --nojekyll --cname nativemodels.js.org --message 'Deploy docs site'",
-    "test": "jest",
+    "test": "vitest run",
     "husky-prepare": "husky install",
     "lint:check": "eslint src tests",
     "site:build": "cd docs && npm ci && npm run build"
   },
-  "version": "2.11.0",
-  "overrides": {
-    "glob": "^14.0.6",
-    "minimatch": "^11.0.8"
-  }
+  "version": "2.11.0"
 }

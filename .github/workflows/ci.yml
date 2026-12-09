@@ -8,8 +8,8 @@ jobs:
 
     strategy:
       matrix:
-        # The dev tools (jest 30, eslint 10) need Node 20.19 or newer.
-        node-version: [20.x, 22.x, 24.x]
+        # vitest 5 needs Node 22.12 or newer.
+        node-version: [22.x, 24.x]
 
     steps:
       - uses: actions/checkout@v4
@@ -83,7 +83,7 @@ jobs:
       - name: npm ci and build test coverage
         run: |
           npm ci
-          npm test -- --coverage
+          npm test
       - name: Codecov
         uses: codecov/codecov-action@v1
         with:

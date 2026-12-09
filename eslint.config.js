@@ -1,13 +1,13 @@
 'use strict';
 
 const js = require('@eslint/js');
-const jest = require('eslint-plugin-jest');
+const vitest = require('@vitest/eslint-plugin');
 const prettier = require('eslint-config-prettier');
 const globals = require('globals');
 
 module.exports = [
   {
-    ignores: ['coverage/**', 'docs/**', 'build/**', 'node_modules/**'],
+    ignores: ['coverage/**', 'docs/**', 'build/**', 'node_modules/**', 'vitest.config.mjs'],
   },
   {
     // ESLint 8 did not report unused disable comments; keep that behaviour.
@@ -24,14 +24,18 @@ module.exports = [
   },
   {
     files: ['tests/**/*.js'],
-    ...jest.configs['flat/recommended'],
+    plugins: { vitest },
+    rules: vitest.configs.recommended.rules,
+    languageOptions: { globals: vitest.environments.env.globals },
   },
   {
     // The tests loop over data tables and use a shared title style on purpose.
     files: ['tests/**/*.js'],
     rules: {
-      'jest/no-conditional-expect': 'off',
-      'jest/valid-title': 'off',
+      'vitest/no-conditional-expect': 'off',
+      'vitest/valid-title': 'off',
+      // Async assertions (.resolves/.rejects) must be awaited or returned.
+      'vitest/valid-expect': 'error',
     },
   },
   prettier,
