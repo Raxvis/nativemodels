@@ -26,7 +26,7 @@ test(`initial generateSchema test`, () => {
   expect(jsonData).toEqual(userResult);
 });
 
-test(`initial generateSchema test`, () => {
+test(`generateSchema from a JSON string`, () => {
   const json = fs.readFileSync(path.join(__dirname, 'setup', 'schemas', 'user.json')).toString();
   const generatedSchema = generateSchema(json, {}, fns);
 

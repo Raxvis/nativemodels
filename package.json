@@ -6,14 +6,14 @@
   },
   "description": "Native Models for Javascript",
   "devDependencies": {
-    "eslint": "8.38.0",
-    "eslint-config-prettier": "8.8.0",
-    "eslint-plugin-babel": "5.3.1",
-    "eslint-plugin-jest": "27.2.1",
-    "eslint-plugin-react": "7.32.2",
-    "gh-pages": "5.0.0",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-jest": "29.17.4",
+    "gh-pages": "6.3.0",
+    "globals": "17.15.0",
     "husky": "^8.0.0",
-    "jest": "29.5.0",
+    "jest": "30.5.2",
     "js-yaml": "4.3.2",
     "lodash.isequal": "4.5.0",
     "prettier": "2.8.7",
@@ -32,13 +32,18 @@
   },
   "scripts": {
     "clean": "yarn lint && yarn prettify",
-    "eslint-check": "eslint --print-config .eslintrc.json | eslint-config-prettier-check",
-    "lint": "eslint src/* --fix",
+    "eslint-check": "eslint-config-prettier eslint.config.js",
+    "lint": "eslint src tests --fix",
     "prettify": "prettier --config ./.prettierrc.json --write \"**/*.js\"",
     "site": "cd site && bundle exec jekyll server",
     "site:deploy": "gh-pages --dist site",
     "test": "jest",
-    "husky-prepare": "husky install"
+    "husky-prepare": "husky install",
+    "lint:check": "eslint src tests"
   },
-  "version": "2.11.0"
+  "version": "2.11.0",
+  "overrides": {
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8"
+  }
 }

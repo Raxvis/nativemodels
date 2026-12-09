@@ -130,11 +130,11 @@ test(`computed accessed only when called with async`, async () => {
     }),
   })({});
 
-  expect(resolve(data)).resolves.toEqual({ computed: 1 });
+  await expect(resolve(data)).resolves.toEqual({ computed: 1 });
   await sleep(10);
   Object.keys(data);
   await sleep(10);
-  expect(resolve(data)).resolves.toEqual({ computed: 2 });
+  await expect(resolve(data)).resolves.toEqual({ computed: 2 });
 });
 
 test(`computed accessed only when called with async - deeply nested`, async () => {
@@ -150,11 +150,11 @@ test(`computed accessed only when called with async - deeply nested`, async () =
 
   const data = createModel({ object: object(schema) })({ object: {} });
 
-  expect(resolve(data)).resolves.toEqual({ object: { computed: 1 } });
+  await expect(resolve(data)).resolves.toEqual({ object: { computed: 1 } });
   await sleep(10);
   Object.keys(data.object);
   await sleep(10);
-  expect(resolve(data)).resolves.toEqual({ object: { computed: 2 } });
+  await expect(resolve(data)).resolves.toEqual({ object: { computed: 2 } });
 });
 
 test(`computed accessed only when called with async - deeply nested with array`, async () => {
@@ -170,11 +170,11 @@ test(`computed accessed only when called with async - deeply nested with array`,
 
   const data = createModel({ object: array(object(schema)) })({ object: [{}] });
 
-  expect(resolve(data)).resolves.toEqual({ object: [{ computed: 1 }] });
+  await expect(resolve(data)).resolves.toEqual({ object: [{ computed: 1 }] });
   await sleep(10);
   Object.keys(data.object[0]);
   await sleep(10);
-  expect(resolve(data)).resolves.toEqual({ object: [{ computed: 2 }] });
+  await expect(resolve(data)).resolves.toEqual({ object: [{ computed: 2 }] });
 });
 
 test(`computed still shows as key`, () => {
@@ -189,7 +189,7 @@ test(`computed accepts a type`, () => {
   expect(data.computed).toEqual(1);
 });
 
-test(`computed accepts a type`, () => {
+test(`computed accepts a type and an undefined value`, () => {
   const data = createModel({ computed: computed(() => undefined, int()) })({});
 
   expect(data.computed).toEqual(undefined);
@@ -212,10 +212,10 @@ test(`computed accepts a type with async and passes`, async () => {
   const value = await data.computed;
 
   expect(value).toEqual(1);
-  expect(data.computed).resolves.toEqual(1);
+  await expect(data.computed).resolves.toEqual(1);
 });
 
-test(`computed accepts a type with async and fails`, () => {
+test(`computed accepts a type with async and fails`, async () => {
   const data = createModel({
     computed: computed(async () => {
       await sleep(1);
@@ -224,7 +224,7 @@ test(`computed accepts a type with async and fails`, () => {
     }, int()),
   })({});
 
-  expect(data.computed).rejects.toThrow('Property computed is not an int');
+  await expect(data.computed).rejects.toThrow('Property computed is not an int');
 });
 
 test(`computed allows override`, () => {

@@ -8,29 +8,60 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [14.x, 16.x, 18.x]
+        # The dev tools (jest 30, eslint 10) need Node 20.19 or newer.
+        node-version: [20.x, 22.x, 24.x]
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-      - name: npm install and test
+      - name: npm ci, lint and test
         run: |
-          npm i
+          npm ci
+          npm run lint:check
           npm test
         env:
           CI: true
+
+  # The package supports Node >= 14 (see "engines"). The current dev tools do not
+  # run there, so run the same test suite with jest 29, installed only for this job.
+  compat:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [14.x, 16.x, 18.x]
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Install jest 29 and test helpers only
+        run: |
+          rm package-lock.json
+          node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json'));delete p.devDependencies;delete p.overrides;fs.writeFileSync('package.json',JSON.stringify(p,null,2))"
+          npm install --no-save --no-audit --no-fund jest@29.7.0 js-yaml@4.3.2 lodash.isequal@4.5.0
+      - name: Test
+        run: npx jest --ci
+        env:
+          CI: true
+
   codecov:
     needs: build
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@master
-      - name: npm install and build test coverage
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+      - name: npm ci and build test coverage
         run: |
-          npm i
+          npm ci
           npm test -- --coverage
       - name: Codecov
         uses: codecov/codecov-action@v1
@@ -38,7 +69,3 @@ jobs:
           name: Prefinem
           token: ${{ secrets.CODECOV_TOKEN }}
           file: coverage/lcov.info
-          # Flag upload to group coverage metrics (e.g. unittests | integration | ui,chrome)
-          # flags: # optional
-          # Specify the location of the .codecov.yml config file
-          # yml: # optional
