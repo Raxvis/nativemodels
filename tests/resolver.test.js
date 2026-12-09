@@ -78,11 +78,11 @@ test('resolve - deep nested object fail', async () => {
   await expect(data).rejects.toThrow();
 });
 
-test('resolve - deep nested array fail', () => {
+test('resolve - deep nested array fail', async () => {
   const model = createModel(schemaArray);
   const data = resolve(model({ nested: [{}] }));
 
-  expect(data).rejects.toThrow();
+  await expect(data).rejects.toThrow();
 });
 
 test('resolve - handle null type', async () => {
