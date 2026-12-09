@@ -15,5 +15,9 @@
     "nextra-theme-docs": "^4.6.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
+  },
+  "overrides": {
+    "katex": "^0.18.2",
+    "minimatch": "^11.0.8"
   }
 }
