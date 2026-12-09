@@ -40,7 +40,8 @@
     "test": "vitest run",
     "husky-prepare": "husky install",
     "lint:check": "eslint src tests",
-    "site:build": "cd docs && npm ci && npm run build"
+    "site:build": "cd docs && npm ci && npm run build",
+    "test:compat": "node tests/compat/run.js"
   },
   "version": "2.11.0"
 }

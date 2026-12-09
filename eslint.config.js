@@ -38,5 +38,10 @@ module.exports = [
       'vitest/valid-expect': 'error',
     },
   },
+  {
+    // The compat runner is not a test file; it implements test/expect itself.
+    files: ['tests/compat/**/*.js'],
+    rules: Object.fromEntries(Object.keys(vitest.configs.recommended.rules).map((rule) => [rule, 'off'])),
+  },
   prettier,
 ];
