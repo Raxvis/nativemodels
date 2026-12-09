@@ -8,9 +8,9 @@ jobs:
 
     strategy:
       matrix:
-        # Only LTS versions are supported; the package requires Node 26 LTS (see engines).
-        # Node 27 is only an alpha until 2027-04-22, so there is no early-warning job yet.
-        node-version: [26.x]
+        # The maintained Node LTS lines the package supports (see engines). All are
+        # required: full tests with 100% coverage on each. Development uses .nvmrc (26).
+        node-version: [22.x, 24.x, 26.x]
 
     steps:
       - uses: actions/checkout@v4

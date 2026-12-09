@@ -5,7 +5,7 @@ permalink: /getting-started/
 
 # Getting Started
 
-Requires Node.js 26.13.0 (Node 26 LTS) or newer; only LTS versions are supported.
+Supports the maintained LTS versions of Node.js: 22, 24 and 26. Only LTS versions are supported. See [Requirements](/#requirements) for how the list changes.
 
 ```sh
 npm install nativemodels

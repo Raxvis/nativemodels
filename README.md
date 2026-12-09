@@ -19,9 +19,9 @@ Native Models provides a way to map objects in a clean and typed way. The main g
 
 ## Requirements
 
-Requires Node.js 26.13.0 (Node 26 LTS) or newer; only LTS versions are supported.
+Supports the maintained LTS versions of Node.js: 22, 24 and 26. Only LTS versions are supported.
 
-When a new Node.js line becomes LTS, the next major version of nativemodels may require it. Versions before 3.0.0 supported Node.js 14 and newer.
+The list follows the Node.js release schedule: a line is dropped when it reaches end of life, and a new line is added when it becomes LTS. Odd-numbered lines and releases from before a line became LTS are not supported. Versions before 3.0.0 supported Node.js 14 and newer.
 
 ## Similar Libraries
 
