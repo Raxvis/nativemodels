@@ -1,0 +1,29 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/32imahmbli2ib.js"
+4:"/_next/static/chunks/3f2lziqu_ge9e.js"
+5:"/_next/static/chunks/37wdh8mk2ccxg.js"
+6:"/_next/static/chunks/07ft-a9v_jvy2.js"
+7:I[39756,["$3","$4","$5","$6"],"default"]
+8:I[37457,["$3","$4","$5","$6"],"default"]
+d:"/_next/static/chunks/3sky7j51_by5z.js"
+e:I[71270,["$3","$4","$5","$6","$d"],"NotFoundLink"]
+f:I[97367,["$3","$4","$5","$6"],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$3","$4","$5","$6"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$3","$4","$5","$6"],"$15"]
+a:X
+a:C
+b:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"x:flex x:flex-col x:justify-center x:items-center x:h-[calc(100dvh-var(--nextra-navbar-height))]","children":[["$","h1",null,{"children":"The page is not found"}],["$","$Le",null,{"labels":"broken-link","children":"Submit an issue about broken link"}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/3sky7j51_by5z.js","async":true}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$b"}}]]
+1:[["children",{"s":"/_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@9","v":"$a","s":"$b"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Native Models"}],["$","meta","1",{"name":"description","content":"Native Models Documentation Site"}],["$","meta","2",{"property":"og:title","content":"Native Models Docs"}],["$","meta","3",{"property":"og:description","content":"Native Models Documentation Site"}],["$","meta","4",{"name":"twitter:card","content":"summary"}],["$","meta","5",{"name":"twitter:title","content":"Native Models Docs"}],["$","meta","6",{"name":"twitter:description","content":"Native Models Documentation Site"}]]}]}],null]}],null]}],"p":"$@17","v":null,"s":"$b"}},"a":"$@18","u":"$@19","b":"5o9xGR8E-k9mlI6rb4P2H"}
+11:null
+19:true
+b:300
+b:C
+18:0
+9:"$undefined"
+17:"$undefined"
+12:"$undefined"
