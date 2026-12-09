@@ -17,9 +17,9 @@ module.exports = [
   {
     files: ['**/*.js'],
     languageOptions: {
-      ecmaVersion: 2022,
+      ecmaVersion: 'latest',
       sourceType: 'script',
-      globals: { ...globals.node, ...globals.es2021 },
+      globals: { ...globals.node },
     },
   },
   {
@@ -37,11 +37,6 @@ module.exports = [
       // Async assertions (.resolves/.rejects) must be awaited or returned.
       'vitest/valid-expect': 'error',
     },
-  },
-  {
-    // The compat runner is not a test file; it implements test/expect itself.
-    files: ['tests/compat/**/*.js'],
-    rules: Object.fromEntries(Object.keys(vitest.configs.recommended.rules).map((rule) => [rule, 'off'])),
   },
   prettier,
 ];

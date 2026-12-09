@@ -20,7 +20,7 @@
     "vitest": "5.1.2"
   },
   "engines": {
-    "node": ">=14"
+    "node": ">=26.13.0"
   },
   "homepage": "https://github.com/Prefinem/nativemodels",
   "license": "MIT",
@@ -40,8 +40,7 @@
     "test": "vitest run",
     "husky-prepare": "husky install",
     "lint:check": "eslint src tests",
-    "site:build": "cd docs && npm ci && npm run build",
-    "test:compat": "node tests/compat/run.js"
+    "site:build": "cd docs && npm ci && npm run build"
   },
   "version": "2.11.0"
 }

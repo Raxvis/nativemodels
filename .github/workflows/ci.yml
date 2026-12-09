@@ -8,9 +8,9 @@ jobs:
 
     strategy:
       matrix:
-        # Maintained Node LTS lines. 26 is the active LTS and the version in .nvmrc.
-        # vitest 5 needs Node 22.12 or newer.
-        node-version: [22.x, 24.x, 26.x]
+        # Only LTS versions are supported; the package requires Node 26 LTS (see engines).
+        # Node 27 is only an alpha until 2027-04-22, so there is no early-warning job yet.
+        node-version: [26.x]
 
     steps:
       - uses: actions/checkout@v4
@@ -25,29 +25,6 @@ jobs:
           npm test
         env:
           CI: true
-
-  # The package supports Node >= 14 (see "engines"), but vitest does not run there.
-  # tests/compat/run.js runs the same test files with a small built-in runner.
-  compat:
-    runs-on: ubuntu-latest
-
-    strategy:
-      matrix:
-        node-version: [14.x, 16.x, 18.x, 20.x]
-
-    steps:
-      - uses: actions/checkout@v4
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node-version }}
-      - name: Install the test helpers only
-        run: |
-          rm package-lock.json
-          node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json'));delete p.devDependencies;fs.writeFileSync('package.json',JSON.stringify(p,null,2))"
-          npm install --no-save --no-audit --no-fund js-yaml@4.3.2 lodash.isequal@4.5.0
-      - name: Test
-        run: npm run test:compat
 
   docs:
     runs-on: ubuntu-latest
