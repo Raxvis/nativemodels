@@ -50,6 +50,27 @@ jobs:
         env:
           CI: true
 
+  docs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+      - name: Build the docs site
+        working-directory: docs
+        run: |
+          npm ci
+          npm run build
+      - name: Check the built pages
+        working-directory: docs/out
+        run: |
+          for f in index.html getting-started/index.html docs/index.html docs/createModel/index.html docs/schema/index.html about/index.html 404.html CNAME .nojekyll _pagefind/pagefind.js; do
+            test -s "$f" || test -e "$f" || { echo "missing: $f"; exit 1; }
+          done
+          grep -q 'Datatype API' index.html
+
   codecov:
     needs: build
     runs-on: ubuntu-latest

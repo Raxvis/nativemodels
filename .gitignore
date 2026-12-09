@@ -6,3 +6,6 @@ node_modules/
 /nativemodels.wiki
 /junit.xml
 .next
+/docs/out
+/build
+/docs/content/index.md
