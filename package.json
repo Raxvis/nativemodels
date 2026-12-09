@@ -4,6 +4,9 @@
     "name": "Prefinem",
     "url": "https://prefinem.com"
   },
+  "bugs": {
+    "url": "https://github.com/Raxvis/nativemodels/issues"
+  },
   "description": "Native Models for Javascript",
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -22,13 +25,13 @@
   "engines": {
     "node": "^22.11.0 || ^24.11.0 || >=26.13.0"
   },
-  "homepage": "https://github.com/Prefinem/nativemodels",
+  "homepage": "https://nativemodels.js.org",
   "license": "MIT",
   "main": "index.js",
   "name": "nativemodels",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Prefinem/nativemodels"
+    "url": "git+https://github.com/Raxvis/nativemodels.git"
   },
   "scripts": {
     "clean": "yarn lint && yarn prettify",
@@ -42,5 +45,5 @@
     "lint:check": "eslint src tests",
     "site:build": "cd docs && npm ci && npm run build"
   },
-  "version": "2.11.0"
+  "version": "3.0.0"
 }
